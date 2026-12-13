@@ -1,6 +1,12 @@
 # Xenosaga Episode I — Albedo Visual Restoration v0.5.0
 
-**[Latest Windows builder](https://github.com/CursedTolonos/project-zohar-episode-i-restoration/releases/latest)** · [Release history](https://github.com/CursedTolonos/project-zohar-episode-i-restoration/releases) · [Report a problem](https://github.com/CursedTolonos/project-zohar-episode-i-restoration/issues)
+## Download the builder
+
+[![Download Episode-I-Builder.exe](https://img.shields.io/badge/Windows-64--bit-1264A3?style=for-the-badge)](https://github.com/CursedTolonos/project-zohar-episode-i-restoration/releases/download/v0.5.0/Episode-I-Builder.exe) [![Download Episode-I-Builder-Linux-x86_64.tar.gz](https://img.shields.io/badge/Linux-x86__64-23785B?style=for-the-badge)](https://github.com/CursedTolonos/project-zohar-episode-i-restoration/releases/download/v0.5.0/Episode-I-Builder-Linux-x86_64.tar.gz) [![Download Episode-I-Builder-macOS-untested.zip](https://img.shields.io/badge/macOS%2015%2B-Untested-925200?style=for-the-badge)](https://github.com/CursedTolonos/project-zohar-episode-i-restoration/releases/download/v0.5.0/Episode-I-Builder-macOS-untested.zip)
+
+**Mac users:** I don't have a Mac to test this on. If you try it, please [let me know how it went](https://github.com/CursedTolonos/project-zohar-episode-i-restoration/issues) and include your macOS version and chip.
+
+[Setup instructions](#choose-your-builder) · [Release history](https://github.com/CursedTolonos/project-zohar-episode-i-restoration/releases) · [Report a problem](https://github.com/CursedTolonos/project-zohar-episode-i-restoration/issues)
 
 **No game assets or game images are provided.** This download includes no screenshots, disc images, cutscenes, audio, models, textures or prebuilt mod. The builder uses your own US and Japanese copies of Xenosaga Episode I. Your game data stays on your PC.
 
@@ -24,14 +30,36 @@ This is a **partial restoration**. Other movies and the later mind-reading shots
 
 ## What you need
 
-- Windows 64-bit and [Project Zohar](https://github.com/OpokXeno/project-zohar/releases). I tested this with version 0.1.3 and the Field Minimap mod.
+- [Project Zohar](https://github.com/OpokXeno/project-zohar/releases) for your operating system.
 - Your **US copy** (SLUS-20469) and the **original Japanese release** (SLPS-29002). For each one, use your own ISO or converted `main.zpk`. Other editions may fail verification.
 - A few GB of working space, plus about 10 GB for each ISO you need to convert.
 
+## Choose your builder
+
+All three builders create the same v0.5.0 restoration. If you already built your mod with v0.5.0 on Windows, you're all set.
+
+### Windows 64-bit
+
+Download [Episode-I-Builder.exe](https://github.com/CursedTolonos/project-zohar-episode-i-restoration/releases/download/v0.5.0/Episode-I-Builder.exe) and open it. Python is included. I tested it with Project Zohar 0.1.3 and Field Minimap.
+
+### Linux x86_64
+
+Download [the Linux builder](https://github.com/CursedTolonos/project-zohar-episode-i-restoration/releases/download/v0.5.0/Episode-I-Builder-Linux-x86_64.tar.gz) and extract it. Open a terminal in the extracted folder and run `./Episode-I-Builder`. If you get a permission error, run `chmod +x Episode-I-Builder` first.
+
+I tested the GUI and built a verified mod on Ubuntu 24.04 under WSL with Project Zohar 0.1.4. You'll need a graphical desktop with X11 or XWayland. Python is included.
+
+### macOS 15 or newer (Apple Silicon and Intel) — untested
+
+**I don't have a Mac to test this on.** If you give it a try, please let me know your macOS version, which chip you have and whether it worked. If it stops, tell me where you got stuck.
+
+1. Install the regular universal [Python 3.14 installer for macOS](https://www.python.org/downloads/macos/) with Tk included.
+2. Download [the Mac builder](https://github.com/CursedTolonos/project-zohar-episode-i-restoration/releases/download/v0.5.0/Episode-I-Builder-macOS-untested.zip) and extract the whole ZIP. Keep the files together.
+3. Double-click `Start.command`. The first launch needs an internet connection to install the Python packages in your user Library. The builder window will open once setup finishes.
+
 ## Build and install
 
-1. Download [Episode-I-Builder.exe](https://github.com/CursedTolonos/project-zohar-episode-i-restoration/releases/download/v0.5.0/Episode-I-Builder.exe) and open it. The standalone app includes Python.
-2. Select the Project Zohar folder containing `zconv.exe` and `zmod.exe`.
+1. Open the builder for your system as described above.
+2. Select the Project Zohar folder containing `zconv` and `zmod` (`zconv.exe` and `zmod.exe` on Windows). On Mac, if the tools are inside the app, select the folder containing the app.
 3. Select your US game file and your Japanese game file. If the builder found your installed US pack, check the path.
 4. Choose a new output file, such as `episode1-restoration.zpk`. Leave **Include experimental sound effects** checked to try the sound edit. Clear it to keep the original US audio unchanged.
 5. Click **Build mod**. Once verification finishes, click **Open output folder**.
@@ -43,6 +71,13 @@ Please share the builder link and keep the generated mod private. If something l
 
 **Windows executable SHA-256**  
 `cd5d0e7f5e3dc1485e0c2d4c20dd75b0102d5fe5202de45fd5ab4737b6243019`
+
+
+**Episode-I-Builder-Linux-x86_64.tar.gz SHA-256**  
+`504aa78490c6d97f8b17c35d2ab0a5f8bb6a939741614fb179ac12e358e843ea`
+
+**Episode-I-Builder-macOS-untested.zip SHA-256**  
+`8bd52ba2dcabf9c3d8a4328a1532db19466c282c0d24110b8ab46baa2bb16f25`
 
 ## Optional source build
 
