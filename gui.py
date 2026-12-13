@@ -1,42 +1,56 @@
-"""Standalone Windows frontend."""
-import sys, os, threading, queue
+"""Desktop frontend."""
+import subprocess, sys, os, threading, queue
 from pathlib import Path
 import tkinter as tk
 from tkinter import ttk, filedialog, messagebox
-from build import build
+from build import build, tool_label, toolnames, environment
+
+def open_folder(folder):
+    try:
+        if os.name=="nt":
+            os.startfile(str(folder))
+        else:
+            subprocess.Popen(["open" if sys.platform=="darwin" else "xdg-open",str(folder)],env=environment())
+    except OSError:
+        messagebox.showinfo("Output folder",str(folder))
 
 def main():
+    if sys.argv[1:2]==["--cli"]:
+        return build(sys.argv[2:])
     root = tk.Tk()
     root.title("Episode I  |  Restoration Builder")
     bg, panel, mint, white, muted = "#0b1725","#15293e","#78e0d1","#f2f7ff","#b5c8db"
     root.configure(bg=bg)
     root.minsize(720,550)
     root.columnconfigure(0,weight=1)
-    root.option_add("*Font","{Segoe UI} 10")
+    from tkinter.font import nametofont
+    family=nametofont("TkDefaultFont").actual("family")
     def label(text,size,color=white,bold=False):
-        w=tk.Label(root,text=text,font=("Segoe UI",size,"bold" if bold else "normal"),fg=color,bg=bg,anchor="w")
+        w=tk.Label(root,text=text,font=(family,size,"bold" if bold else "normal"),fg=color,bg=bg,anchor="w")
         w.grid(sticky="ew",padx=30)
         return w
-    label("PROJECT ZOHAR     /     EPISODE I                                       v0.5.0",10,mint,True).grid_configure(pady=(22,4))
-    label("Albedo visual restoration",21,white,True)
+    label("PROJECT ZOHAR     /     EPISODE I                                       v0.6.0-beta.2",10,mint,True).grid_configure(pady=(22,4))
+    label("Episode I visual restoration",21,white,True)
     label("Build a private mod from your two game copies. English voices and captions stay enabled.",10,muted)
     home=Path(os.environ.get("APPDATA","."))/"zohar/data/x1/main.zpk"
     app=Path(sys.executable).parent
-    defaults=[str(app) if (app/"zconv.exe").exists() else "",str(home) if home.is_file() else "","",str(Path.home()/"Downloads"/"episode1-restoration.zpk")]
+    defaults=[str(app) if (app/toolnames[0]).exists() else "",str(home) if home.is_file() else "","",str(Path.home()/"Downloads"/"episode1-restoration.zpk")]
     fields=[];controls=[]
     def button(parent,title,cmd,primary=False):
-        b=tk.Button(parent,text=title,command=cmd,fg=bg if primary else white,bg=mint if primary else "#23425d",activebackground="#a2ece3",activeforeground=bg,relief="flat",bd=0,padx=15,pady=6,cursor="hand2",font=("Segoe UI",10,"bold"))
+        b=tk.Button(parent,text=title,command=cmd,fg=bg if primary else white,bg=mint if primary else "#23425d",activebackground="#a2ece3",activeforeground=bg,relief="flat",bd=0,padx=15,pady=6,cursor="hand2",font=(family,10,"bold"))
+        if sys.platform=="darwin":
+            b=ttk.Button(parent,text=title,command=cmd)
         controls.append(b)
         return b
     def browse(i):
         if i==0:
-            s=filedialog.askdirectory(title="Choose the folder with zmod.exe and zconv.exe")
+            s=filedialog.askdirectory(title=tool_label)
         elif i==3:
-            s=filedialog.asksaveasfilename(title="Choose a new mod filename",initialfile="episode1-restoration.zpk",defaultextension=".zpk",filetypes=[("Mod pack","*.zpk")],confirmoverwrite=False)
+            s=filedialog.asksaveasfilename(title="Choose a new mod filename",initialfile="episode1-restoration.zpk",defaultextension=".zpk",filetypes=[("Mod pack","*.zpk")])
         else:
-            s=filedialog.askopenfilename(title="Choose your game copy",filetypes=[("ISO or converted pack","*.iso *.zpk")])
+            s=filedialog.askopenfilename(title="Choose your game copy",filetypes=[("ISO or converted pack","*.iso *.ISO *.zpk *.ZPK")])
         if s: fields[i].set(s)
-    for i,title in enumerate(["Project Zohar folder   ·   contains zconv.exe and zmod.exe","US game   ·   ISO or main.zpk","Japanese game   ·   original ISO or main.zpk","Save mod as   ·   choose a new file"]):
+    for i,title in enumerate(["Project Zohar   ·   "+tool_label,"US game   ·   ISO or main.zpk","Japanese game   ·   original ISO or main.zpk","Save mod as   ·   choose a new file"]):
         label(title,10,white,True).grid_configure(pady=(10,3))
         row=tk.Frame(root,bg=panel)
         row.grid(sticky="ew",padx=30)
@@ -55,8 +69,8 @@ def main():
     messages=queue.Queue();busy=False
     def work(args):
         try:
-            build(args,lambda t:messages.put(("progress",t)))
-            messages.put(("done",args[7]))
+            result=build(args,lambda t:messages.put(("progress",t)))
+            messages.put(("done",result))
         except Exception as exc:messages.put(("error",str(exc)))
     def poll():
         nonlocal busy
@@ -67,7 +81,7 @@ def main():
             for w in controls:w.config(state="normal")
             if kind=="done":
                 status.config(text="Verified. Copy the file to mods/x1 and enable it in Project Zohar.",fg=mint)
-                show.config(command=lambda p=msg:os.startfile(str(Path(p).parent)))
+                show.config(command=lambda p=msg:open_folder(p.parent))
                 show.pack(side="left")
             else:
                 status.config(text="Build stopped. Check your paths and source editions.",fg="#ffb996")
@@ -88,11 +102,10 @@ def main():
     show=button(actions,"Open output folder",lambda:None)
     button(actions,"Build mod",start,True).pack(side="right")
     root.protocol("WM_DELETE_WINDOW",lambda:messagebox.showinfo("Building","Please wait for verification and cleanup.") if busy else root.destroy())
-    if sys.argv[1:2]==["--cli"]:
-        root.withdraw()
-        root.update_idletasks()
-        build(sys.argv[2:])
+    if sys.argv[1:2]==["--smoke-test"]:
+        root.update()
         root.destroy()
-    else:root.mainloop()
+    else:
+        root.mainloop()
 
 if __name__=="__main__":main()

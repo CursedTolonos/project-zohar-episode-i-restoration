@@ -76,8 +76,8 @@ def assemble(root, original_audio=False):
                 g = next(frames)
                 if f.pts != g.pts:
                     raise ValueError("Movie timing mismatch")
-                if (3233 <= i < 3421 or 3667 <= i < 4146 or 4388 <= i < 5338
-                    or 7700 <= i < 7944 or 8949 <= i < 9259):
+                if (2365 <= i < 2657 or 6800 <= i < 7139 or 3233 <= i < 3421 or 3667 <= i < 4146 or 4388 <= i < 5338
+                    or 7700 <= i < 7969 or 8949 <= i < 9259):
                     f = restore(f,g)
                 elif 2657 <= i < 2805 or 3421 <= i < 3667 or 5338 <= i < 5677 or 5698 <= i < 6800:
                     f = g
@@ -97,6 +97,7 @@ def assemble(root, original_audio=False):
         if sum(1 for _ in check.decode(video=0)) != 9772:
             raise ValueError("Frame count mismatch")
     print("Verified 9,772 video frames and full lossless audio track.")
+
 
 
 
