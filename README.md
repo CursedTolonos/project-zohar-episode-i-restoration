@@ -1,8 +1,12 @@
-# Xenosaga Episode I — Albedo Visual Restoration v0.5.0
+# Xenosaga Episode I — Albedo Visual Restoration
 
-## Try v0.6.0 Beta 2
+## Try v0.8.0 Beta 1
 
-[Download Beta 2 for Windows, Linux or macOS](https://github.com/CursedTolonos/project-zohar-episode-i-restoration/releases/tag/v0.6.0-beta.2) · **macOS is untested**
+[Download v0.8.0 Beta 1 for Windows, Linux or macOS](https://github.com/CursedTolonos/project-zohar-episode-i-restoration/releases/tag/v0.8.0-beta.1) · **macOS is untested**
+
+The English subtitles in the restored shots are steadier, especially when bright objects move behind them. The optional sound edits now preserve stereo separation and leave more of the original music between clicks. You can still turn them off for the untouched US audio.
+
+I tested the Song of Nephilim sequence with Field Minimap enabled on Windows. Playing it through and skipping it both reached the next event. Please let me know if you spot any flicker or hear anything unusual.
 
 Matthews has his original “I AM A BOOZER” cap again. Three shots in the Song of Nephilim sequence now use about 22 more seconds of Japanese footage, including a longer view of the blood on the floor. The scene runs the same length and keeps the English voices and subtitles.
 
