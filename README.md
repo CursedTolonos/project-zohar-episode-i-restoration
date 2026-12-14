@@ -1,6 +1,14 @@
 # Xenosaga Episode I — Albedo Visual Restoration v0.5.0
 
-## Download the builder
+## Try v0.6.0 Beta 2
+
+[Download Beta 2 for Windows, Linux or macOS](https://github.com/CursedTolonos/project-zohar-episode-i-restoration/releases/tag/v0.6.0-beta.2) · **macOS is untested**
+
+Matthews has his original “I AM A BOOZER” cap again. Three shots in the Song of Nephilim sequence now use about 22 more seconds of Japanese footage, including a longer view of the blood on the floor. The scene runs the same length and keeps the English voices and subtitles.
+
+To try it, rebuild with the beta builder and move your old pack outside `mods/x1` before installing the new one. Keep the old pack in case you want to switch back. I’d love to hear how the darker shot and subtitles look on your screen.
+
+## Download the stable builder (v0.5.0)
 
 [![Download Episode-I-Builder.exe](https://img.shields.io/badge/Windows-64--bit-1264A3?style=for-the-badge)](https://github.com/CursedTolonos/project-zohar-episode-i-restoration/releases/download/v0.5.0/Episode-I-Builder.exe) [![Download Episode-I-Builder-Linux-x86_64.tar.gz](https://img.shields.io/badge/Linux-x86__64-23785B?style=for-the-badge)](https://github.com/CursedTolonos/project-zohar-episode-i-restoration/releases/download/v0.5.0/Episode-I-Builder-Linux-x86_64.tar.gz) [![Download Episode-I-Builder-macOS-untested.zip](https://img.shields.io/badge/macOS%2015%2B-Untested-925200?style=for-the-badge)](https://github.com/CursedTolonos/project-zohar-episode-i-restoration/releases/download/v0.5.0/Episode-I-Builder-macOS-untested.zip)
 
