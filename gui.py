@@ -29,7 +29,7 @@ def main():
         w=tk.Label(root,text=text,font=(family,size,"bold" if bold else "normal"),fg=color,bg=bg,anchor="w")
         w.grid(sticky="ew",padx=30)
         return w
-    label("PROJECT ZOHAR     /     EPISODE I                                       v0.6.0-beta.2",10,mint,True).grid_configure(pady=(22,4))
+    label("PROJECT ZOHAR     /     EPISODE I                                       v0.8.0-beta.1",10,mint,True).grid_configure(pady=(22,4))
     label("Episode I visual restoration",21,white,True)
     label("Build a private mod from your two game copies. English voices and captions stay enabled.",10,muted)
     home=Path(os.environ.get("APPDATA","."))/"zohar/data/x1/main.zpk"

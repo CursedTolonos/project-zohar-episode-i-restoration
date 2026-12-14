@@ -1,7 +1,7 @@
 id = "episode1-restoration"
 name = "Episode I - Albedo Visual Restoration"
 game = "x1"
-version = "0.6.0-beta.2"
+version = "0.8.0-beta.1"
 author = "Local"
 description = "Japanese Albedo assets and original Matthews patch for the US game. English voices and captions."
 

@@ -9,5 +9,5 @@
 5. Pick a new .zpk filename and click Build mod. English voices and subtitles stay enabled. Clear the sound effects checkbox for untouched US audio.
 6. After verification, copy the output to mods/x1 in the Project Zohar user folder and enable it in the launcher. Keep only one version enabled.
 
-This is the v0.6.0-beta.2 restoration. No game assets or disc images are included. Keep the generated pack private.
+This is the v0.8.0-beta.1 restoration. No game assets or disc images are included. Keep the generated pack private.
 https://github.com/CursedTolonos/project-zohar-episode-i-restoration/issues

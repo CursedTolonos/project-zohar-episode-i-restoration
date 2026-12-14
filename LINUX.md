@@ -10,5 +10,5 @@ Built on Ubuntu 24.04. Use a graphical desktop with X11 or XWayland. Older distr
 
 For a terminal build use ./Episode-I-Builder --cli --help to see the options.
 
-This builds the same partial restoration as Windows v0.6.0-beta.2. No game assets or disc images are included. Keep your generated mod private.
+This builds the same partial restoration as Windows v0.8.0-beta.1. No game assets or disc images are included. Keep your generated mod private.
 Report problems at https://github.com/CursedTolonos/project-zohar-episode-i-restoration/issues
