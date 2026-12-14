@@ -1,5 +1,7 @@
 # Episode I Restoration Builder for Linux x86_64
 
+Mod and builder by [CursedTolonos](https://github.com/CursedTolonos).
+
 Built on Ubuntu 24.04. Use a graphical desktop with X11 or XWayland. Older distributions may lack the required glibc. No separate Python or Wine installation is needed.
 
 1. Extract the archive and run ./Episode-I-Builder from that folder. If your file manager dropped execute permissions, run chmod +x Episode-I-Builder first.
@@ -10,5 +12,5 @@ Built on Ubuntu 24.04. Use a graphical desktop with X11 or XWayland. Older distr
 
 For a terminal build use ./Episode-I-Builder --cli --help to see the options.
 
-This builds the same partial restoration as Windows v0.8.0-beta.1. No game assets or disc images are included. Keep your generated mod private.
+This builds the same partial restoration as Windows v0.8.1. No game assets or disc images are included. Keep your generated mod private.
 Report problems at https://github.com/CursedTolonos/project-zohar-episode-i-restoration/issues

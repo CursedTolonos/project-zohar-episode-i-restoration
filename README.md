@@ -1,10 +1,12 @@
 # Xenosaga Episode I — Albedo Visual Restoration
 
-## Download v0.8.0 · Stable
+Mod and builder by [CursedTolonos](https://github.com/CursedTolonos).
 
-[![Download Episode-I-Builder.exe](https://img.shields.io/badge/Windows-64--bit-1264A3?style=for-the-badge)](https://github.com/CursedTolonos/project-zohar-episode-i-restoration/releases/download/v0.8.0-beta.1/Episode-I-Builder.exe) [![Download Episode-I-Builder-Linux-x86_64.tar.gz](https://img.shields.io/badge/Linux-x86__64-23785B?style=for-the-badge)](https://github.com/CursedTolonos/project-zohar-episode-i-restoration/releases/download/v0.8.0-beta.1/Episode-I-Builder-Linux-x86_64.tar.gz) [![Download Episode-I-Builder-macOS-untested.zip](https://img.shields.io/badge/macOS%2015%2B-Untested-925200?style=for-the-badge)](https://github.com/CursedTolonos/project-zohar-episode-i-restoration/releases/download/v0.8.0-beta.1/Episode-I-Builder-macOS-untested.zip)
+## Download v0.8.1 · Stable
 
-**v0.8.0 is the stable release.** The tag and builder still display v0.8.0-beta.1. If you already built your mod with that version, you are up to date.
+[![Download Episode-I-Builder.exe](https://img.shields.io/badge/Windows-64--bit-1264A3?style=for-the-badge)](https://github.com/CursedTolonos/project-zohar-episode-i-restoration/releases/download/v0.8.1/Episode-I-Builder.exe) [![Download Episode-I-Builder-Linux-x86_64.tar.gz](https://img.shields.io/badge/Linux-x86__64-23785B?style=for-the-badge)](https://github.com/CursedTolonos/project-zohar-episode-i-restoration/releases/download/v0.8.1/Episode-I-Builder-Linux-x86_64.tar.gz) [![Download Episode-I-Builder-macOS-untested.zip](https://img.shields.io/badge/macOS%2015%2B-Untested-925200?style=for-the-badge)](https://github.com/CursedTolonos/project-zohar-episode-i-restoration/releases/download/v0.8.1/Episode-I-Builder-macOS-untested.zip)
+
+**v0.8.1** adds a clickable creator credit to the builder and lists CursedTolonos as the mod author. If you already use v0.8.0 or v0.8.0-beta.1, you can keep your current pack. The in-game restoration is unchanged.
 
 **Mac users:** I don't have a Mac to test this on. If you try it, please [let me know how it went](https://github.com/CursedTolonos/project-zohar-episode-i-restoration/issues) and include your macOS version and chip.
 
@@ -39,15 +41,15 @@ This is a **partial restoration**. Other movies and the later mind-reading shots
 
 ## Choose your builder
 
-All three downloads below build the same v0.8.0 restoration. To update from an older release, rebuild the mod and move your old pack outside `mods/x1` before installing the new one.
+All three downloads below build the same v0.8.1 restoration. To update from a version before v0.8.0, rebuild the mod and move your old pack outside `mods/x1` before installing the new one.
 
 ### Windows 64-bit
 
-Download [Episode-I-Builder.exe](https://github.com/CursedTolonos/project-zohar-episode-i-restoration/releases/download/v0.8.0-beta.1/Episode-I-Builder.exe) and open it. Python is included. I tested it with Project Zohar 0.1.3 and Field Minimap.
+Download [Episode-I-Builder.exe](https://github.com/CursedTolonos/project-zohar-episode-i-restoration/releases/download/v0.8.1/Episode-I-Builder.exe) and open it. Python is included. I tested it with Project Zohar 0.1.3 and Field Minimap.
 
 ### Linux x86_64
 
-Download [the Linux builder](https://github.com/CursedTolonos/project-zohar-episode-i-restoration/releases/download/v0.8.0-beta.1/Episode-I-Builder-Linux-x86_64.tar.gz) and extract it. Open a terminal in the extracted folder and run `./Episode-I-Builder`. If you get a permission error, run `chmod +x Episode-I-Builder` first.
+Download [the Linux builder](https://github.com/CursedTolonos/project-zohar-episode-i-restoration/releases/download/v0.8.1/Episode-I-Builder-Linux-x86_64.tar.gz) and extract it. Open a terminal in the extracted folder and run `./Episode-I-Builder`. If you get a permission error, run `chmod +x Episode-I-Builder` first.
 
 I tested the GUI and built a verified mod on Ubuntu 24.04 under WSL with Project Zohar 0.1.4. You'll need a graphical desktop with X11 or XWayland. Python is included.
 
@@ -56,7 +58,7 @@ I tested the GUI and built a verified mod on Ubuntu 24.04 under WSL with Project
 **I don't have a Mac to test this on.** If you give it a try, please let me know your macOS version, which chip you have and whether it worked. If it stops, tell me where you got stuck.
 
 1. Install the regular universal [Python 3.14 installer for macOS](https://www.python.org/downloads/macos/) with Tk included.
-2. Download [the Mac builder](https://github.com/CursedTolonos/project-zohar-episode-i-restoration/releases/download/v0.8.0-beta.1/Episode-I-Builder-macOS-untested.zip) and extract the whole ZIP. Keep the files together.
+2. Download [the Mac builder](https://github.com/CursedTolonos/project-zohar-episode-i-restoration/releases/download/v0.8.1/Episode-I-Builder-macOS-untested.zip) and extract the whole ZIP. Keep the files together.
 3. Double-click `Start.command`. The first launch needs an internet connection to install the Python packages in your user Library. The builder window will open once setup finishes.
 
 ## Build and install
@@ -72,7 +74,7 @@ Disable the mod to go back to the original presentation. If you rebuild, move th
 
 Please share the builder link and keep the generated mod private. If something looks off, let me know which scene you were in, your Project Zohar version and whether you enabled the sound edit. Please leave game files out of bug reports.
 
-[Release notes and SHA-256 checksums](https://github.com/CursedTolonos/project-zohar-episode-i-restoration/releases/tag/v0.8.0-beta.1)
+[Release notes and SHA-256 checksums](https://github.com/CursedTolonos/project-zohar-episode-i-restoration/releases/tag/v0.8.1)
 
 ## Optional source build
 

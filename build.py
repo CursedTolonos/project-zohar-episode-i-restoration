@@ -44,7 +44,9 @@ def environment():
     return env
 
 def build(argv=None, report=lambda message: None):
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, epilog="Created by CursedTolonos")
+    if argv is None or "--cli" in sys.argv:
+        print("Episode I Restoration Builder by CursedTolonos", flush=True)
     for name in ("tools","us","jp","output"):
         parser.add_argument("--"+name)
     parser.add_argument("--original-audio", action="store_true")

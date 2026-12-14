@@ -1,5 +1,6 @@
 #!/bin/bash
 set -eu
+echo "Episode I Restoration Builder by CursedTolonos"
 cd "$(dirname "$0")"
 python=""
 for v in 3.14 3.13 3.12; do
@@ -15,7 +16,7 @@ if [ -z "$python" ]; then
     exit 1
 fi
 arch=$("$python" -c 'import platform,sys; print(platform.machine(),sys.version_info.minor,sep="-")')
-envdir="$HOME/Library/Application Support/Episode-I-Builder/0.8.0-beta.1-$arch"
+envdir="$HOME/Library/Application Support/Episode-I-Builder/0.8.1-$arch"
 if [ ! -x "$envdir/bin/python" ]; then
     "$python" -m venv "$envdir"
 fi

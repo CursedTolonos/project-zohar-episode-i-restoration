@@ -5,20 +5,20 @@ import tkinter as tk
 from tkinter import ttk, filedialog, messagebox
 from build import build, tool_label, toolnames, environment
 
-def open_folder(folder):
+def open_folder(folder, title="Output folder"):
     try:
         if os.name=="nt":
             os.startfile(str(folder))
         else:
             subprocess.Popen(["open" if sys.platform=="darwin" else "xdg-open",str(folder)],env=environment())
     except OSError:
-        messagebox.showinfo("Output folder",str(folder))
+        messagebox.showinfo(title,str(folder))
 
 def main():
     if sys.argv[1:2]==["--cli"]:
         return build(sys.argv[2:])
     root = tk.Tk()
-    root.title("Episode I  |  Restoration Builder")
+    root.title("Episode I  |  Restoration Builder by CursedTolonos")
     bg, panel, mint, white, muted = "#0b1725","#15293e","#78e0d1","#f2f7ff","#b5c8db"
     root.configure(bg=bg)
     root.minsize(720,550)
@@ -29,7 +29,14 @@ def main():
         w=tk.Label(root,text=text,font=(family,size,"bold" if bold else "normal"),fg=color,bg=bg,anchor="w")
         w.grid(sticky="ew",padx=30)
         return w
-    label("PROJECT ZOHAR     /     EPISODE I                                       v0.8.0-beta.1",10,mint,True).grid_configure(pady=(22,4))
+    header=tk.Frame(root,bg=bg)
+    header.grid(sticky="ew",padx=30,pady=(22,4))
+    tk.Label(header,text="PROJECT ZOHAR   /   EPISODE I     v0.8.1",font=(family,10,"bold"),fg=mint,bg=bg).pack(side="left")
+    credit=tk.Label(header,text="Created by CursedTolonos",font=(family,10,"bold underline"),
+                    fg=mint,bg=bg,cursor="hand2",takefocus=True,highlightcolor=mint,highlightbackground=bg,highlightthickness=1)
+    credit.pack(side="right",padx=(14,0))
+    for event in ("<Button-1>","<Return>","<space>"):
+        credit.bind(event,lambda _: open_folder("https://github.com/CursedTolonos","GitHub profile"))
     label("Episode I visual restoration",21,white,True)
     label("Build a private mod from your two game copies. English voices and captions stay enabled.",10,muted)
     home=Path(os.environ.get("APPDATA","."))/"zohar/data/x1/main.zpk"
