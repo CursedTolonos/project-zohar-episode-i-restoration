@@ -2,7 +2,7 @@
 from fractions import Fraction
 from pathlib import Path
 import av
-from captions import restore
+from captions import Captions
 import numpy as np
 
 movie = Path("movies/data/movie/mpeg2/3039C.pss/movie.mkv")
@@ -42,18 +42,30 @@ def effects(us, jp):
     active=abs(sound)>1
     gain=min(1.,np.min(np.maximum(headroom[active],0)/abs(sound[active])))
     us[a:b]=np.rint(dry+sound*gain)
-    # Replace only the changed clicks, leaving the US music between them.
-    for t0,t1 in [(225.045,225.31),(225.47,225.57),(225.65,225.845),
-                  (226.01,226.14),(226.31,226.47)]:
-        a,b=round(t0*48000),round(t1*48000)
-        fade=np.ones((b-a,1))
-        fade[:960,0]=np.sin(np.linspace(0,np.pi/2,960))**2
-        fade[-960:,0]=fade[:960,0][::-1]
-        us[a:b]=np.rint(us[a:b]*(1-fade)+jp[a:b]*fade)
+    # Apply only the center difference. The US left-minus-right signal
+    # stays bit-exact even inside each crossfade.
+    for start,stop in CLICK_WINDOWS:
+        a,b=start*48,stop*48
+        dry=us[a:b].astype(np.int32)
+        delta=(jp[a:b].astype(np.int32)-dry).mean(axis=1)
+        ramp=np.sin(np.linspace(0,np.pi/2,FADE))**2
+        delta[:FADE]*=ramp
+        delta[-FADE:]*=ramp[::-1]
+        change=np.rint(delta).astype(np.int32)
+        change=np.clip(change,-32768-dry.min(axis=1),32767-dry.max(axis=1))
+        us[a:b]=dry+change[:,None]
+
+# Milliseconds in the verified 48 kHz movie. Leave the original mix
+# between separate transients untouched, including the first pair.
+FADE=12*48
+CLICK_WINDOWS=((225070,225148),(225220,225275),(225495,225555),
+               (225675,225756),(225757,225810),(226039,226090),
+               (226339,226417))
 
 def assemble(root, original_audio=False):
     usfile, jpfile, dest = [root/d/movie for d in ("us","jp","mod")]
     dest.parent.mkdir(parents=True,exist_ok=True)
+    captions = Captions(usfile,jpfile)
     audio = pcm(usfile)
     if not original_audio:
         effects(audio, pcm(jpfile))
@@ -76,9 +88,9 @@ def assemble(root, original_audio=False):
                 g = next(frames)
                 if f.pts != g.pts:
                     raise ValueError("Movie timing mismatch")
-                if (3233 <= i < 3421 or 3667 <= i < 4146 or 4388 <= i < 5338
-                    or 7700 <= i < 7944 or 8949 <= i < 9259):
-                    f = restore(f,g)
+                if (2365 <= i < 2657 or 6800 <= i < 7139 or 3233 <= i < 3421 or 3667 <= i < 4146 or 4388 <= i < 5338
+                    or 7700 <= i < 7969 or 8949 <= i < 9259):
+                    f = captions.restore(i,g)
                 elif 2657 <= i < 2805 or 3421 <= i < 3667 or 5338 <= i < 5677 or 5698 <= i < 6800:
                     f = g
             f.pts, f.time_base, f.pict_type = i, 1/rate, 0
@@ -97,6 +109,7 @@ def assemble(root, original_audio=False):
         if sum(1 for _ in check.decode(video=0)) != 9772:
             raise ValueError("Frame count mismatch")
     print("Verified 9,772 video frames and full lossless audio track.")
+
 
 
 

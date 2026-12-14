@@ -1,5 +1,6 @@
 """Build locally with the user's own Project Zohar installation."""
 import argparse
+import sys
 import hashlib
 import json
 import os
@@ -18,21 +19,43 @@ def choose(value, label, default=None):
         raise ValueError("Missing " + label)
     return Path(value).expanduser().resolve()
 
+suffix = ".exe" if os.name == "nt" else ""
+toolnames = ("zconv"+suffix, "zmod"+suffix)
+tool_label = "Folder containing " + " and ".join(toolnames)
+
+def find_tools(folder):
+    dirs = [folder, folder/"bin", folder/"Contents/MacOS", folder/"Contents/Resources"]
+    if sys.platform == "darwin":
+        dirs.extend(sorted(folder.glob("*.app/Contents/MacOS")))
+    for d in dirs:
+        pair = tuple(d/name for name in toolnames)
+        if all(p.is_file() for p in pair):
+            if not all(os.access(p,os.X_OK) for p in pair):
+                raise ValueError(f"Check executable permissions on the tools in {d}")
+            return pair
+    raise ValueError("Choose the " + tool_label.lower())
+
+def environment():
+    env = os.environ.copy()
+    if getattr(sys,"frozen",False) and sys.platform.startswith("linux"):
+        env.pop("LD_LIBRARY_PATH",None)
+        if "LD_LIBRARY_PATH_ORIG" in env:
+            env["LD_LIBRARY_PATH"] = env["LD_LIBRARY_PATH_ORIG"]
+    return env
+
 def build(argv=None, report=lambda message: None):
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("tools","us","jp","output"):
         parser.add_argument("--"+name)
     parser.add_argument("--original-audio", action="store_true")
     args = parser.parse_args(argv)
-    tools = choose(args.tools,"Folder containing zmod.exe and zconv.exe")
+    tools = choose(args.tools,tool_label)
     if tools.is_file():
         tools = tools.parent
-    conv,mod = tools/"zconv.exe",tools/"zmod.exe"
-    if not conv.is_file() or not mod.is_file():
-        raise ValueError("Cannot find both Project Zohar tools")
+    conv,mod = find_tools(tools)
     default = Path(os.environ.get("APPDATA","."))/"zohar/data/x1/main.zpk"
     sources = [choose(args.us,"US main.zpk or ISO",default),choose(args.jp,"Japanese ISO or main.zpk")]
-    output = Path(args.output).resolve() if args.output else here/"Built"/"episode1-restoration.zpk"
+    output = Path(args.output).expanduser().resolve() if args.output else here/"Built"/"episode1-restoration.zpk"
     if output.exists():
         raise ValueError(f"{output} already exists. Move it before building again.")
     if output.suffix.lower() != ".zpk":
@@ -42,7 +65,7 @@ def build(argv=None, report=lambda message: None):
     def run(*cmd):
         with tempfile.TemporaryFile() as log:
             proc = subprocess.run(list(map(str,cmd)), stdout=log, stderr=log,
-                                  stdin=subprocess.DEVNULL, creationflags=subprocess.CREATE_NO_WINDOW)
+                                  stdin=subprocess.DEVNULL, env=environment(), creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0))
             if proc.returncode:
                 log.seek(max(0,log.tell()-800))
                 raise ValueError(f"{cmd[1]} failed. " + log.read().decode("utf8","replace"))
@@ -71,7 +94,7 @@ def build(argv=None, report=lambda message: None):
                     run(mod,"extract",root/region,"--raw","--game","x1","--pack",pack,key)
                     target = root/region/"files"/key
                 else:
-                    run(conv,"entry",pack,str(Path(key)),target)
+                    run(conv,"entry",pack,key.replace("/",chr(92)),target)
                 with target.open("rb") as f:
                     digest = hashlib.file_digest(f,"sha256").hexdigest()
                 if digest != hashes[idx]:
@@ -91,10 +114,12 @@ def build(argv=None, report=lambda message: None):
         run(mod,"check",result,"--game","x1","--pack",base)
         result.rename(output)
     print("Ready:",output)
+    return output
 
 if __name__ == "__main__":
     try:
         build()
     except (OSError,ValueError,subprocess.CalledProcessError) as error:
         raise SystemExit(f"Build failed: {error}")
+
 
