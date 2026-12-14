@@ -5,7 +5,6 @@ import hashlib
 import json
 import os
 from pathlib import Path
-import shutil
 import subprocess
 import tempfile
 from render import assemble
@@ -43,14 +42,30 @@ def environment():
             env["LD_LIBRARY_PATH"] = env["LD_LIBRARY_PATH_ORIG"]
     return env
 
-def build(argv=None, report=lambda message: None):
+def build(argv=None, report=lambda message, frame=None: None):
     parser = argparse.ArgumentParser(description=__doc__, epilog="Created by CursedTolonos")
     if argv is None or "--cli" in sys.argv:
         print("Episode I Restoration Builder by CursedTolonos", flush=True)
     for name in ("tools","us","jp","output"):
         parser.add_argument("--"+name)
     parser.add_argument("--original-audio", action="store_true")
+    parser.add_argument("--skip-movie", action="store_true", help="Leave the movie and audio untouched")
+    parser.add_argument("--skip-albedo", action="store_true", help="Leave Albedo's character files untouched")
+    parser.add_argument("--skip-cap", action="store_true", help="Leave Matthews's cap untouched")
     args = parser.parse_args(argv)
+    checks = json.loads((here/"checks.json").read_text())
+    def component(key):
+        if key.endswith(".pss"):
+            return "movie"
+        if key.endswith("/matehws.xtx"):
+            return "cap"
+        if key.startswith("data/char/npc/albelt"):
+            return "albedo"
+        raise ValueError(f"Unknown restoration file: {key}")
+    selected = {key: hashes for key, hashes in checks.items()
+                if not getattr(args, "skip_" + component(key))}
+    if not selected:
+        raise ValueError("Select at least one restoration option.")
     tools = choose(args.tools,tool_label)
     if tools.is_file():
         tools = tools.parent
@@ -62,8 +77,14 @@ def build(argv=None, report=lambda message: None):
         raise ValueError(f"{output} already exists. Move it before building again.")
     if output.suffix.lower() != ".zpk":
         raise ValueError("Output must end in .zpk")
+    for i, label in enumerate(("US", "Japanese")):
+        if sources[i].is_dir():
+            sources[i] = sources[i]/"main.zpk"
+        if not sources[i].is_file():
+            raise ValueError(f"Missing {label} game file: {sources[i]}")
+    if sources[0].samefile(sources[1]):
+        raise ValueError("Choose two different game copies: US (SLUS-20469) and Japanese (SLPS-29002).")
     output.parent.mkdir(exist_ok=True,parents=True)
-    checks = json.loads((here/"checks.json").read_text())
     def run(*cmd):
         with tempfile.TemporaryFile() as log:
             proc = subprocess.run(list(map(str,cmd)), stdout=log, stderr=log,
@@ -75,22 +96,27 @@ def build(argv=None, report=lambda message: None):
         root = Path(temp)
         tree = root/"mod"
         tree.mkdir()
-        shutil.copyfile(here/"mod.toml",tree/"mod.toml")
+        labels = {"albedo": "Albedo character files", "cap": "Matthews cap",
+                  "movie": "Song of Nephilim with English voices and subtitles"}
+        parts = {component(key) for key in selected}
+        description = ", ".join(label for name, label in labels.items() if name in parts)
+        if "movie" in parts:
+            description += " (original US audio)" if args.original_audio else " (edited effects)"
+        manifest = (here/"mod.toml").read_text(encoding="utf8")
+        (tree/"mod.toml").write_text(manifest.replace("@PARTS@", description), encoding="utf8")
+        for source in sources:
+            if source.suffix.lower() != ".zpk":
+                run(conv,"identify",source)
         for idx,(region,source) in enumerate(zip(("us","jp"),sources)):
             report("Checking " + ("US" if idx==0 else "Japanese") + " game files")
-            if source.is_dir():
-                source = source/"main.zpk"
-            if not source.is_file():
-                raise ValueError(f"Missing input {source}")
             pack = source
             if source.suffix.lower() != ".zpk":
                 report("Converting "+region.upper()+" disc. This can take several minutes.")
-                run(conv,"identify",source)
                 run(conv,"convert",source,root/(region+"-data"))
                 pack = root/(region+"-data")/"main.zpk"
             if idx == 0:
                 base = pack
-            for key,hashes in checks.items():
+            for key,hashes in selected.items():
                 target = root/"source.bin"
                 if key.endswith(".pss"):
                     run(mod,"extract",root/region,"--raw","--game","x1","--pack",pack,key)
@@ -108,12 +134,15 @@ def build(argv=None, report=lambda message: None):
                 else:
                     target.unlink()
 
-        report("Restoring footage and verifying English audio")
-        assemble(root,args.original_audio)
+        if not args.skip_movie:
+            report("Preparing English subtitles and audio")
+            assemble(root,args.original_audio,report)
         report("Packing and checking the mod")
         result = root/"episode1-restoration.zpk"
         run(mod,"pack",tree,result,"--game","x1")
         run(mod,"check",result,"--game","x1","--pack",base)
+        if output.exists():
+            raise ValueError(f"{output} appeared during the build. Choose a new filename.")
         result.rename(output)
     print("Ready:",output)
     return output

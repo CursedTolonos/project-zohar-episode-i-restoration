@@ -2,11 +2,15 @@
 
 Mod and builder by [CursedTolonos](https://github.com/CursedTolonos).
 
-## Download v0.8.1 · Stable
+## Download v1.0.0
 
-[![Download Episode-I-Builder.exe](https://img.shields.io/badge/Windows-64--bit-1264A3?style=for-the-badge)](https://github.com/CursedTolonos/project-zohar-episode-i-restoration/releases/download/v0.8.1/Episode-I-Builder.exe) [![Download Episode-I-Builder-Linux-x86_64.tar.gz](https://img.shields.io/badge/Linux-x86__64-23785B?style=for-the-badge)](https://github.com/CursedTolonos/project-zohar-episode-i-restoration/releases/download/v0.8.1/Episode-I-Builder-Linux-x86_64.tar.gz) [![Download Episode-I-Builder-macOS-untested.zip](https://img.shields.io/badge/macOS%2015%2B-Untested-925200?style=for-the-badge)](https://github.com/CursedTolonos/project-zohar-episode-i-restoration/releases/download/v0.8.1/Episode-I-Builder-macOS-untested.zip)
+[![Download Episode-I-Builder.exe](https://img.shields.io/badge/Windows-64--bit-1264A3?style=for-the-badge)](https://github.com/CursedTolonos/project-zohar-episode-i-restoration/releases/download/v1.0.0/Episode-I-Builder.exe) [![Download Episode-I-Builder-Linux-x86_64.tar.gz](https://img.shields.io/badge/Linux-x86__64-23785B?style=for-the-badge)](https://github.com/CursedTolonos/project-zohar-episode-i-restoration/releases/download/v1.0.0/Episode-I-Builder-Linux-x86_64.tar.gz) [![Download Episode-I-Builder-macOS-untested.zip](https://img.shields.io/badge/macOS%2015%2B-Untested-925200?style=for-the-badge)](https://github.com/CursedTolonos/project-zohar-episode-i-restoration/releases/download/v1.0.0/Episode-I-Builder-macOS-untested.zip)
 
-Already using v0.8.0 or v0.8.0-beta.1? You can keep your current pack.
+**New in v1.0.0** — Choose Albedo’s models, Matthews’s cap and the Song of Nephilim movie independently. The movie also lets you choose between untouched US audio and experimental sound edits. English voices and subtitles stay enabled.
+
+If you already use v0.8.1 and like your current setup, keep your pack. The full restoration has the same in-game content. To use another mod for this cutscene, rebuild with **Song of Nephilim movie** unchecked. This leaves both its picture and sound alone.
+
+Tested on Windows with Project Zohar 0.1.5 and Field Minimap. This is a partial restoration of Episode I.
 
 **Mac users:** I don't have a Mac to test this on. If you try it, please [let me know how it went](https://github.com/CursedTolonos/project-zohar-episode-i-restoration/issues) and include your macOS version and chip.
 
@@ -16,7 +20,7 @@ Already using v0.8.0 or v0.8.0-beta.1? You can keep your current pack.
 
 I made this for anyone who wants to see the original Japanese version of Albedo’s scenes while keeping the English voices and subtitles.
 
-## What changed since v0.5.0
+## Earlier improvements
 
 The English subtitles in the restored shots are steadier, especially when bright objects move behind them. The optional sound edits now preserve stereo separation and leave more of the original music between clicks. You can still turn them off for the untouched US audio.
 
@@ -41,24 +45,24 @@ This is a **partial restoration**. Other movies and the later mind-reading shots
 
 ## Choose your builder
 
-All three downloads below build the same v0.8.1 restoration. To update from a version before v0.8.0, rebuild the mod and move your old pack outside `mods/x1` before installing the new one.
+All three downloads below build the same v1.0.0 restoration. To change options or upgrade, rebuild the mod and move your old pack outside `mods/x1` before installing the new one.
 
 ### Windows 64-bit
 
-Download [Episode-I-Builder.exe](https://github.com/CursedTolonos/project-zohar-episode-i-restoration/releases/download/v0.8.1/Episode-I-Builder.exe) and open it. Python is included. I tested it with Project Zohar 0.1.3 and Field Minimap.
+Download [Episode-I-Builder.exe](https://github.com/CursedTolonos/project-zohar-episode-i-restoration/releases/download/v1.0.0/Episode-I-Builder.exe) and open it. Python is included.
 
 ### Linux x86_64
 
-Download [the Linux builder](https://github.com/CursedTolonos/project-zohar-episode-i-restoration/releases/download/v0.8.1/Episode-I-Builder-Linux-x86_64.tar.gz) and extract it. Open a terminal in the extracted folder and run `./Episode-I-Builder`. If you get a permission error, run `chmod +x Episode-I-Builder` first.
+Download [the Linux builder](https://github.com/CursedTolonos/project-zohar-episode-i-restoration/releases/download/v1.0.0/Episode-I-Builder-Linux-x86_64.tar.gz) and extract it. Open a terminal in the extracted folder and run `./Episode-I-Builder`. If you get a permission error, run `chmod +x Episode-I-Builder` first.
 
-I tested the GUI and built a verified mod on Ubuntu 24.04 under WSL with Project Zohar 0.1.4. You'll need a graphical desktop with X11 or XWayland. Python is included.
+I tested the GUI and built a verified mod on Ubuntu 24.04 under WSL with Project Zohar 0.1.5. You'll need a graphical desktop with X11 or XWayland. Python is included.
 
 ### macOS 15 or newer (Apple Silicon and Intel) — untested
 
 **I don't have a Mac to test this on.** If you give it a try, please let me know your macOS version, which chip you have and whether it worked. If it stops, tell me where you got stuck.
 
 1. Install the regular universal [Python 3.14 installer for macOS](https://www.python.org/downloads/macos/) with Tk included.
-2. Download [the Mac builder](https://github.com/CursedTolonos/project-zohar-episode-i-restoration/releases/download/v0.8.1/Episode-I-Builder-macOS-untested.zip) and extract the whole ZIP. Keep the files together.
+2. Download [the Mac builder](https://github.com/CursedTolonos/project-zohar-episode-i-restoration/releases/download/v1.0.0/Episode-I-Builder-macOS-untested.zip) and extract the whole ZIP. Keep the files together.
 3. Double-click `Start.command`. The first launch needs an internet connection to install the Python packages in your user Library. The builder window will open once setup finishes.
 
 ## Build and install
@@ -66,7 +70,7 @@ I tested the GUI and built a verified mod on Ubuntu 24.04 under WSL with Project
 1. Open the builder for your system as described above.
 2. Select the Project Zohar folder containing `zconv` and `zmod` (`zconv.exe` and `zmod.exe` on Windows). On Mac, if the tools are inside the app, select the folder containing the app.
 3. Select your US game file and your Japanese game file. If the builder found your installed US pack, check the path.
-4. Choose a new output file, such as `episode1-restoration.zpk`. Leave **Include experimental sound effects** checked to try the sound edit. Clear it to keep the original US audio unchanged.
+4. Choose a new output file, such as `episode1-restoration.zpk`. Choose any combination of **Albedo models**, **Matthews’s cap** and **Song of Nephilim movie**. If you select the movie, clear **Include experimental sound effects** for untouched US audio. The effects option is disabled without the movie.
 5. Click **Build mod**. Once verification finishes, click **Open output folder**.
 6. Copy the generated `.zpk` into your Project Zohar user folder under `mods/x1`. Enable **Episode I - Albedo Visual Restoration** in the mod list and start the US game. Keep only one version active.
 
@@ -74,7 +78,7 @@ Disable the mod to go back to the original presentation. If you rebuild, move th
 
 Please share the builder link and keep the generated mod private. If something looks off, let me know which scene you were in, your Project Zohar version and whether you enabled the sound edit. Please leave game files out of bug reports.
 
-[Release notes and SHA-256 checksums](https://github.com/CursedTolonos/project-zohar-episode-i-restoration/releases/tag/v0.8.1)
+[Release notes and SHA-256 checksums](https://github.com/CursedTolonos/project-zohar-episode-i-restoration/releases/tag/v1.0.0)
 
 ## Optional source build
 
@@ -88,7 +92,9 @@ py -3.14 -m venv .venv
 .\.venv\Scripts\python.exe -m PyInstaller --clean Episode-I-Builder.spec
 ```
 
-The executable is written to `dist`. The builder verifies the nine required files in each game copy against SHA-256 checksums, checks the movie frame count and audio, then runs `zmod check` before saving your mod.
+The executable is written to `dist`. The builder verifies the files needed for your selection in each game copy against SHA-256 checksums, checks the movie frame count and audio if selected, then runs `zmod check` before saving your mod.
+
+For a command-line build, use `python build.py --help`. Omit individual parts with `--skip-albedo`, `--skip-cap` or `--skip-movie`. Keep at least one part selected. Use `--original-audio` for the unedited US mix with the restored movie.
 
 ## Follow updates
 

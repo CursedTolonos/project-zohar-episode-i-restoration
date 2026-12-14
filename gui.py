@@ -31,7 +31,7 @@ def main():
         return w
     header=tk.Frame(root,bg=bg)
     header.grid(sticky="ew",padx=30,pady=(22,4))
-    tk.Label(header,text="PROJECT ZOHAR   /   EPISODE I     v0.8.1",font=(family,10,"bold"),fg=mint,bg=bg).pack(side="left")
+    tk.Label(header,text="PROJECT ZOHAR   /   EPISODE I     v1.0.0",font=(family,10,"bold"),fg=mint,bg=bg).pack(side="left")
     credit=tk.Label(header,text="Created by CursedTolonos",font=(family,10,"bold underline"),
                     fg=mint,bg=bg,cursor="hand2",takefocus=True,highlightcolor=mint,highlightbackground=bg,highlightthickness=1)
     credit.pack(side="right",padx=(14,0))
@@ -66,9 +66,23 @@ def main():
         e.pack(side="left",fill="x",expand=True,padx=10)
         controls.append(e)
         button(row,"Browse",lambda i=i:browse(i)).pack(side="right")
-    effects=tk.BooleanVar(value=True)
-    cb=tk.Checkbutton(root,text="Include experimental sound effects   ·   clear for untouched US audio",variable=effects,fg=white,bg=bg,selectcolor=panel,activeforeground=mint,activebackground=bg)
-    cb.grid(sticky="w",padx=26,pady=(12,5));controls.append(cb)
+    options=tk.Frame(root,bg=bg)
+    options.grid(sticky="w",padx=26,pady=(10,0))
+    parts={}
+    def toggle(parent,title):
+        value=tk.BooleanVar(value=True)
+        widget=tk.Checkbutton(parent,text=title,variable=value,fg=white,bg=bg,
+                              selectcolor=panel,activeforeground=mint,activebackground=bg)
+        controls.append(widget)
+        return value,widget
+    for name,title in (("albedo","Albedo models"),("cap","Matthews’s cap"),("movie","Song of Nephilim movie")):
+        parts[name],widget=toggle(options,title)
+        widget.pack(side="left",padx=(0,12))
+    effects,cb=toggle(root,"Include experimental sound effects   ·   clear for untouched US audio")
+    cb.grid(sticky="w",padx=26,pady=(0,5))
+    def sync_audio(*_):
+        cb.config(state="normal" if parts["movie"].get() else "disabled")
+    parts["movie"].trace_add("write",sync_audio)
     bar=ttk.Progressbar(root,mode="indeterminate")
     bar.grid(sticky="ew",padx=30,pady=7)
     status=label("Ready. Allow about 10 GB of free space per ISO.",10,muted)
@@ -76,18 +90,29 @@ def main():
     messages=queue.Queue();busy=False
     def work(args):
         try:
-            result=build(args,lambda t:messages.put(("progress",t)))
+            result=build(args,lambda t,frame=None:messages.put(("progress",(t,frame))))
             messages.put(("done",result))
         except Exception as exc:messages.put(("error",str(exc)))
     def poll():
         nonlocal busy
         while not messages.empty():
             kind,msg=messages.get()
-            if kind=="progress":status.config(text=msg);continue
+            if kind=="progress":
+                text,frame=msg
+                status.config(text=text)
+                if frame is not None:
+                    bar.stop()
+                    bar.configure(mode="determinate",maximum=9772,value=frame)
+                elif str(bar.cget("mode"))=="determinate":
+                    bar.configure(mode="indeterminate",maximum=100,value=0)
+                    bar.start(12)
+                continue
             busy=False;bar.stop()
+            bar.configure(mode="determinate",maximum=100,value=100 if kind=="done" else 0)
             for w in controls:w.config(state="normal")
+            sync_audio()
             if kind=="done":
-                status.config(text="Verified. Copy the file to mods/x1 and enable it in Project Zohar.",fg=mint)
+                status.config(text="Verified. Move older restoration packs out of mods/x1 before adding this one.",fg=mint)
                 show.config(command=lambda p=msg:open_folder(p.parent))
                 show.pack(side="left")
             else:
@@ -101,8 +126,13 @@ def main():
         if not all(paths):
             messagebox.showwarning("Missing path","Choose all four paths first.");return
         args=[s for pair in zip(("--tools","--us","--jp","--output"),paths) for s in pair]
+        if not any(value.get() for value in parts.values()):
+            messagebox.showwarning("Nothing selected","Select at least one restoration option.");return
+        args.extend("--skip-"+name for name,value in parts.items() if not value.get())
         if not effects.get():args.append("--original-audio")
-        busy=True;show.pack_forget();bar.start(12);status.config(fg=muted)
+        busy=True;show.pack_forget()
+        bar.configure(mode="indeterminate",maximum=100,value=0)
+        bar.start(12);status.config(text="Checking your selections…",fg=muted)
         for w in controls:w.config(state="disabled")
         threading.Thread(target=work,args=(args,),daemon=True).start()
         root.after(100,poll)

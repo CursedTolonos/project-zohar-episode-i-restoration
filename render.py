@@ -62,7 +62,7 @@ CLICK_WINDOWS=((225070,225148),(225220,225275),(225495,225555),
                (225675,225756),(225757,225810),(226039,226090),
                (226339,226417))
 
-def assemble(root, original_audio=False):
+def assemble(root, original_audio=False, report=print):
     usfile, jpfile, dest = [root/d/movie for d in ("us","jp","mod")]
     dest.parent.mkdir(parents=True,exist_ok=True)
     captions = Captions(usfile,jpfile)
@@ -84,6 +84,8 @@ def assemble(root, original_audio=False):
         frames = jp.decode(video=0)
         pos = 0
         for i,f in enumerate(us.decode(video=0)):
+            if i % 200 == 0 or i == 9771:
+                report(f"Restoring Song of Nephilim   {i+1:,} / 9,772 frames", i+1)
             if i < 9259:
                 g = next(frames)
                 if f.pts != g.pts:
@@ -103,6 +105,7 @@ def assemble(root, original_audio=False):
                 pos += af.samples
         out.mux(vo.encode())
         out.mux(ao.encode())
+    report("Checking all 9,772 frames and the English audio track")
     if not np.array_equal(audio,pcm(dest)):
         raise ValueError("Audio verification failed")
     with av.open(str(dest)) as check:
