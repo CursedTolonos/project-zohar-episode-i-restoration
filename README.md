@@ -6,7 +6,7 @@ Mod and builder by [CursedTolonos](https://github.com/CursedTolonos).
 
 [![Download Episode-I-Builder.exe](https://img.shields.io/badge/Windows-64--bit-1264A3?style=for-the-badge)](https://github.com/CursedTolonos/project-zohar-episode-i-restoration/releases/download/v0.8.1/Episode-I-Builder.exe) [![Download Episode-I-Builder-Linux-x86_64.tar.gz](https://img.shields.io/badge/Linux-x86__64-23785B?style=for-the-badge)](https://github.com/CursedTolonos/project-zohar-episode-i-restoration/releases/download/v0.8.1/Episode-I-Builder-Linux-x86_64.tar.gz) [![Download Episode-I-Builder-macOS-untested.zip](https://img.shields.io/badge/macOS%2015%2B-Untested-925200?style=for-the-badge)](https://github.com/CursedTolonos/project-zohar-episode-i-restoration/releases/download/v0.8.1/Episode-I-Builder-macOS-untested.zip)
 
-**v0.8.1** adds a clickable creator credit to the builder and lists CursedTolonos as the mod author. If you already use v0.8.0 or v0.8.0-beta.1, you can keep your current pack. The in-game restoration is unchanged.
+Already using v0.8.0 or v0.8.0-beta.1? You can keep your current pack.
 
 **Mac users:** I don't have a Mac to test this on. If you try it, please [let me know how it went](https://github.com/CursedTolonos/project-zohar-episode-i-restoration/issues) and include your macOS version and chip.
 
