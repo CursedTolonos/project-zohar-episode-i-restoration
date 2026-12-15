@@ -8,6 +8,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 from render import assemble
+import title as title_mark
 
 here = Path(__file__).resolve().parent
 
@@ -52,6 +53,7 @@ def build(argv=None, report=lambda message, frame=None: None):
     parser.add_argument("--skip-movie", action="store_true", help="Leave the movie and audio untouched")
     parser.add_argument("--skip-albedo", action="store_true", help="Leave Albedo's character files untouched")
     parser.add_argument("--skip-cap", action="store_true", help="Leave Matthews's cap untouched")
+    parser.add_argument("--no-title-mark", action="store_true", help="Leave the title screen as it is")
     args = parser.parse_args(argv)
     checks = json.loads((here/"checks.json").read_text())
     def component(key):
@@ -102,6 +104,8 @@ def build(argv=None, report=lambda message, frame=None: None):
         description = ", ".join(label for name, label in labels.items() if name in parts)
         if "movie" in parts:
             description += " (original US audio)" if args.original_audio else " (edited effects)"
+        if not args.no_title_mark:
+            description += ". The title screen shows a Restored mark beside EPISODE I"
         manifest = (here/"mod.toml").read_text(encoding="utf8")
         (tree/"mod.toml").write_text(manifest.replace("@PARTS@", description), encoding="utf8")
         for source in sources:
@@ -134,6 +138,13 @@ def build(argv=None, report=lambda message, frame=None: None):
                 else:
                     target.unlink()
 
+        if not args.no_title_mark:
+            report("Marking the title screen")
+            logo = root/"title.jpg"
+            run(conv,"entry",base,title_mark.KEY.replace("/",chr(92)),logo)
+            dest = tree/"files"/title_mark.KEY
+            dest.parent.mkdir(parents=True,exist_ok=True)
+            dest.write_bytes(title_mark.marked(logo.read_bytes()))
         if not args.skip_movie:
             report("Preparing English subtitles and audio")
             assemble(root,args.original_audio,report)

@@ -1,6 +1,6 @@
 id = "episode1-restoration"
 name = "Episode I - Albedo Visual Restoration"
 game = "x1"
-version = "1.0.0"
+version = "1.1.0"
 author = "CursedTolonos"
 description = "@PARTS@"
